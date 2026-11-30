@@ -1,0 +1,62 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: {
+  typeName: 'IM',
+  typeNamePlural: 'IM - Inscrição Municipal',
+  title: { type: #STANDARD, value: 'MunicipalReg' },
+  description: { type: #STANDARD, value: 'MunicipalityCode' }
+}
+annotate entity ZC_TXO_IM with
+{
+  @UI.facet: [
+    { id: 'Geral', purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE, label: 'Dados gerais', position: 10 }
+  ]
+  @UI.hidden: true
+  ImUuid;
+
+  @UI.hidden: true
+  CnpjUuid;
+
+  @EndUserText.label: 'Município (IBGE)'
+  @UI: { lineItem: [ { position: 10, importance: #HIGH },
+                     { type: #FOR_ACTION, dataAction: 'UploadFile', label: 'Carregar arquivo (XLSX/CSV/JSON)' } ],
+         identification: [ { position: 10 },
+                           { type: #FOR_ACTION, dataAction: 'requestApproval', label: 'Solicitar aprovação', position: 200 },
+                           { type: #FOR_ACTION, dataAction: 'approve',         label: 'Aprovar',             position: 210 },
+                           { type: #FOR_ACTION, dataAction: 'reject',          label: 'Rejeitar',            position: 220 } ] }
+  MunicipalityCode;
+
+  @EndUserText.label: 'Inscrição Municipal'
+  @UI: { lineItem: [ { position: 20, importance: #HIGH } ],
+         identification: [ { position: 20 } ] }
+  MunicipalReg;
+
+  @EndUserText.label: 'Válido de'
+  @UI: { lineItem: [ { position: 30, importance: #HIGH } ],
+         identification: [ { position: 30 } ] }
+  ValidFrom;
+
+  @EndUserText.label: 'Válido até'
+  @UI: { lineItem: [ { position: 40, importance: #MEDIUM } ],
+         identification: [ { position: 40 } ] }
+  ValidTo;
+
+  @EndUserText.label: 'Status'
+  @UI: { lineItem: [ { position: 50, importance: #HIGH } ],
+         identification: [ { position: 50 } ] }
+  Status;
+
+  @UI.hidden: true
+  CreatedBy;
+
+  @UI.hidden: true
+  CreatedAt;
+
+  @UI.hidden: true
+  LastChangedBy;
+
+  @UI.hidden: true
+  LastChangedAt;
+
+  @UI.hidden: true
+  LocalLastChangedAt;
+}

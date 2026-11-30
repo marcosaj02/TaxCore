@@ -1,0 +1,33 @@
+@EndUserText.label: 'Estrutura Organizacional Fiscal'
+define service ZUI_TXO_ORG {
+  expose ZC_TXO_ROOT as Root;
+  expose ZC_TXO_CNPJ as Cnpj;
+  expose ZC_TXO_IE as Ie;
+  expose ZC_TXO_IM as Im;
+  expose ZC_TXO_ADDR as Address;
+  expose ZC_TXO_SIGNAT as Signat;
+  expose ZC_TXO_ORGMAP as SapMapping;
+  expose ZC_TXO_ACCLINK as AccountingLink;
+  expose ZC_TXO_PARAM as Param;
+  expose ZC_TXO_COMP as Company;
+  expose ZC_TXO_PLANT as Plant;
+  expose ZC_TXO_CCTR as CostCenter;
+  expose ZC_TXO_GLAC as GlAccount;
+  expose ZI_TXO_VH_SCOPE as ScopeTypeVH;
+  expose ZI_TXO_VH_PARAMCODE as ParamCodeVH;
+  expose ZI_TXO_VH_PARTYPE as DataTypeVH;
+  expose ZI_TXO_VH_SIGROLE as SignatRoleVH;
+  expose ZI_TXO_VH_ADDRTYPE as AddrTypeVH;
+  expose ZI_TXO_VH_REGIME as RegimeVH;
+  expose ZI_TXO_VH_LEGNAT as LegalNatureVH;
+  expose ZC_TXO_UPLJOB as UploadJob;
+  expose ZC_TXO_UPLITEM as UploadItem;
+  expose ZC_TXO_LOADTPL as LoadTemplate;
+  expose ZC_TXO_CODELIST as CodeList;
+  expose ZC_TXO_APPROVAL_LIST as ApprovalList;
+  expose ZI_TXO_KPI as Kpi;
+  expose ZI_TXO_TREE_NODE as TreeNode;
+  expose ZC_TXO_VALISSUE_LIST as ValidationIssue;
+  expose ZC_TXO_REGION as RegionCatalog;
+  expose ZI_TXO_VH_LISTNAME as ListNameVH;
+}

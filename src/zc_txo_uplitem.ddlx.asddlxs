@@ -1,0 +1,45 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: {
+  typeName: 'UPLOAD ITEM',
+  typeNamePlural: 'UPLOAD ITEM - Linhas da carga',
+  title: { type: #STANDARD, value: 'RowNo' }
+}
+annotate entity ZC_TXO_UPLITEM with
+{
+  @UI.facet: [
+    { id: 'Geral', purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE, label: 'Linha', position: 10 }
+  ]
+  @UI.hidden: true
+  ItemUuid;
+
+  @UI.hidden: true
+  JobUuid;
+
+  @EndUserText.label: 'Linha'
+  @UI: { lineItem: [ { position: 10, importance: #HIGH } ],
+         identification: [ { position: 10 } ] }
+  RowNo;
+
+  @EndUserText.label: 'Ação'
+  @UI: { lineItem: [ { position: 20, importance: #MEDIUM } ],
+         identification: [ { position: 20 } ] }
+  Action;
+
+  @EndUserText.label: 'Status'
+  @UI: { lineItem: [ { position: 30, importance: #HIGH } ],
+         identification: [ { position: 30 } ] }
+  Status;
+
+  @EndUserText.label: 'Erro'
+  @UI: { lineItem: [ { position: 40, importance: #HIGH } ],
+         identification: [ { position: 40 } ] }
+  ErrorText;
+
+  @EndUserText.label: 'Dados da linha (JSON)'
+  @UI: { identification: [ { position: 50 } ] }
+  PayloadJson;
+
+  @EndUserText.label: 'Registro criado'
+  @UI.hidden: true
+  TargetUuid;
+}

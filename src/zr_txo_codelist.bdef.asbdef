@@ -1,0 +1,50 @@
+managed implementation in class zbp_r_txo_codelist unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZR_TXO_CODELIST alias CodeList
+persistent table ztxo_codelist
+draft table ztxo_codelist_d
+with additional save
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master ( global )
+{
+  field ( numbering : managed, readonly ) ClUuid;
+  field ( readonly ) CreatedBy, CreatedAt, LastChangedBy, LastChangedAt, LocalLastChangedAt;
+  field ( mandatory : create, readonly : update ) ListName, Code;
+  field ( mandatory ) Description;
+
+  create;
+  update;
+  delete ( features : instance );
+
+  draft action Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare { validation ValidateKey; }
+
+  static action UploadFile deep parameter ZA_TXO_UPLOAD_PARAM;
+  static action Atualizar;
+
+  determination SetDefaults on modify { create; field ListName, Code; }
+
+  validation ValidateKey on save { create; field ListName, Code; }
+
+  mapping for ztxo_codelist
+  {
+    ClUuid             = cl_uuid;
+    ListName           = list_name;
+    Code               = code;
+    Description        = description;
+    SortNo             = sort_no;
+    ParentCode         = parent_code;
+    IsActive           = is_active;
+    CreatedBy          = created_by;
+    CreatedAt          = created_at;
+    LastChangedBy      = last_changed_by;
+    LastChangedAt      = last_changed_at;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}

@@ -1,0 +1,7 @@
+@EndUserText.label: 'Governanca - Org. Fiscal'
+define service ZUI_TXO_GOV {
+  expose ZC_TXO_APPROVAL_LIST as ApprovalList;
+  expose ZC_TXO_VALISSUE_LIST as ValidationIssue;
+  expose ZI_TXO_KPI           as Kpi;
+  expose ZI_TXO_TREE_NODE     as TreeNode;
+}

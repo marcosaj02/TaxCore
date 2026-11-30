@@ -1,0 +1,101 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: {
+  typeName: 'ADDR',
+  typeNamePlural: 'ADDR - Endereço',
+  title: { type: #STANDARD, value: 'Street' },
+  description: { type: #STANDARD, value: 'AddrType' }
+}
+annotate entity ZC_TXO_ADDR with
+{
+  @UI.facet: [
+    { id: 'Geral', purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE, label: 'Dados gerais', position: 10 }
+  ]
+  @UI.hidden: true
+  AddrUuid;
+
+  @UI.hidden: true
+  CnpjUuid;
+
+  @EndUserText.label: 'Tipo'
+  @UI: { lineItem: [ { position: 10, importance: #HIGH },
+                     { type: #FOR_ACTION, dataAction: 'UploadFile', label: 'Carregar arquivo (XLSX/CSV/JSON)' } ],
+         identification: [ { position: 10 },
+                           { type: #FOR_ACTION, dataAction: 'requestApproval', label: 'Solicitar aprovação', position: 200 },
+                           { type: #FOR_ACTION, dataAction: 'approve',         label: 'Aprovar',             position: 210 },
+                           { type: #FOR_ACTION, dataAction: 'reject',          label: 'Rejeitar',            position: 220 } ] }
+  AddrType;
+
+  @EndUserText.label: 'País'
+  @UI: { lineItem: [ { position: 20, importance: #LOW } ],
+         identification: [ { position: 20 } ] }
+  Country;
+
+  @EndUserText.label: 'UF'
+  @UI: { lineItem: [ { position: 30, importance: #HIGH } ],
+         identification: [ { position: 30 } ] }
+  Uf;
+
+  @EndUserText.label: 'Município (IBGE)'
+  @UI: { lineItem: [ { position: 40, importance: #MEDIUM } ],
+         identification: [ { position: 40 } ] }
+  MunicipalityCode;
+
+  @EndUserText.label: 'Cidade'
+  @UI: { lineItem: [ { position: 50, importance: #MEDIUM } ],
+         identification: [ { position: 50 } ] }
+  City;
+
+  @EndUserText.label: 'Bairro'
+  @UI: { lineItem: [ { position: 60, importance: #LOW } ],
+         identification: [ { position: 60 } ] }
+  District;
+
+  @EndUserText.label: 'Logradouro'
+  @UI: { lineItem: [ { position: 70, importance: #HIGH } ],
+         identification: [ { position: 70 } ] }
+  Street;
+
+  @EndUserText.label: 'Número'
+  @UI: { lineItem: [ { position: 80, importance: #MEDIUM } ],
+         identification: [ { position: 80 } ] }
+  HouseNo;
+
+  @EndUserText.label: 'Complemento'
+  @UI: { identification: [ { position: 90 } ] }
+  Complement;
+
+  @EndUserText.label: 'CEP'
+  @UI: { lineItem: [ { position: 100, importance: #MEDIUM } ],
+         identification: [ { position: 100 } ] }
+  PostalCode;
+
+  @EndUserText.label: 'Válido de'
+  @UI: { lineItem: [ { position: 110, importance: #HIGH } ],
+         identification: [ { position: 110 } ] }
+  ValidFrom;
+
+  @EndUserText.label: 'Válido até'
+  @UI: { lineItem: [ { position: 120, importance: #MEDIUM } ],
+         identification: [ { position: 120 } ] }
+  ValidTo;
+
+  @EndUserText.label: 'Status'
+  @UI: { lineItem: [ { position: 130, importance: #HIGH } ],
+         identification: [ { position: 130 } ] }
+  Status;
+
+  @UI.hidden: true
+  CreatedBy;
+
+  @UI.hidden: true
+  CreatedAt;
+
+  @UI.hidden: true
+  LastChangedBy;
+
+  @UI.hidden: true
+  LastChangedAt;
+
+  @UI.hidden: true
+  LocalLastChangedAt;
+}

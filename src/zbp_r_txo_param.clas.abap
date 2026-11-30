@@ -1,0 +1,11 @@
+CLASS zbp_r_txo_param DEFINITION
+  PUBLIC
+  ABSTRACT
+  FINAL
+  FOR BEHAVIOR OF zr_txo_param.
+ENDCLASS.
+
+
+CLASS zbp_r_txo_param IMPLEMENTATION.
+ENDCLASS.
+

@@ -1,0 +1,20 @@
+projection;
+strict ( 2 );
+
+define behavior for ZC_TXO_UPLJOB alias Job
+{
+  use create;
+  use delete;
+  use action Validate;
+  use action CommitLoad;
+  use action ApproveLoad;
+  use action RejectLoad;
+  use action CancelLoad;
+  use action Atualizar;
+  use association _Item;
+}
+
+define behavior for ZC_TXO_UPLITEM alias Item
+{
+  use association _Job;
+}

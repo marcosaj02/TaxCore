@@ -1,0 +1,11 @@
+CLASS zbp_r_txo_plant DEFINITION
+  PUBLIC
+  ABSTRACT
+  FINAL
+  FOR BEHAVIOR OF zr_txo_plant.
+ENDCLASS.
+
+
+CLASS zbp_r_txo_plant IMPLEMENTATION.
+ENDCLASS.
+

@@ -1,0 +1,77 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: {
+  typeName: 'IE',
+  typeNamePlural: 'IE - Inscrição Estadual',
+  title: { type: #STANDARD, value: 'StateReg' },
+  description: { type: #STANDARD, value: 'Uf' }
+}
+annotate entity ZC_TXO_IE with
+{
+  @UI.facet: [
+    { id: 'Geral', purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE, label: 'Dados gerais', position: 10 }
+  ]
+  @UI.hidden: true
+  IeUuid;
+
+  @UI.hidden: true
+  CnpjUuid;
+
+  @EndUserText.label: 'UF'
+  @UI: { lineItem: [ { position: 10, importance: #HIGH },
+                     { type: #FOR_ACTION, dataAction: 'UploadFile', label: 'Carregar arquivo (XLSX/CSV/JSON)' } ],
+         identification: [ { position: 10 },
+                           { type: #FOR_ACTION, dataAction: 'requestApproval', label: 'Solicitar aprovação', position: 200 },
+                           { type: #FOR_ACTION, dataAction: 'approve',         label: 'Aprovar',             position: 210 },
+                           { type: #FOR_ACTION, dataAction: 'reject',          label: 'Rejeitar',            position: 220 } ] }
+  Uf;
+
+  @EndUserText.label: 'Inscrição Estadual'
+  @UI: { lineItem: [ { position: 20, importance: #HIGH } ],
+         identification: [ { position: 20 } ] }
+  StateReg;
+
+  @EndUserText.label: 'Isenta (X)'
+  @UI: { lineItem: [ { position: 30, importance: #MEDIUM } ],
+         identification: [ { position: 30 } ] }
+  IsExempt;
+
+  @EndUserText.label: 'Finalidade (própria, ST, outra)'
+  @UI: { lineItem: [ { position: 40, importance: #MEDIUM } ],
+         identification: [ { position: 40 } ] }
+  FiscalProfile;
+
+  @EndUserText.label: 'IE padrão (X)'
+  @UI: { lineItem: [ { position: 45, importance: #MEDIUM } ],
+         identification: [ { position: 45 } ] }
+  IsDefault;
+
+  @EndUserText.label: 'Válido de'
+  @UI: { lineItem: [ { position: 50, importance: #HIGH } ],
+         identification: [ { position: 50 } ] }
+  ValidFrom;
+
+  @EndUserText.label: 'Válido até'
+  @UI: { lineItem: [ { position: 60, importance: #MEDIUM } ],
+         identification: [ { position: 60 } ] }
+  ValidTo;
+
+  @EndUserText.label: 'Status'
+  @UI: { lineItem: [ { position: 70, importance: #HIGH } ],
+         identification: [ { position: 70 } ] }
+  Status;
+
+  @UI.hidden: true
+  CreatedBy;
+
+  @UI.hidden: true
+  CreatedAt;
+
+  @UI.hidden: true
+  LastChangedBy;
+
+  @UI.hidden: true
+  LastChangedAt;
+
+  @UI.hidden: true
+  LocalLastChangedAt;
+}

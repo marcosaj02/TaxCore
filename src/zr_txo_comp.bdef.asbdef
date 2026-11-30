@@ -1,0 +1,53 @@
+managed implementation in class zbp_r_txo_comp unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZR_TXO_COMP alias Comp
+persistent table ztxo_comp
+draft table ztxo_comp_d
+with additional save
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master ( global )
+{
+  field ( numbering : managed, readonly ) CompUuid;
+  field ( readonly ) Status, Origin, CreatedBy, CreatedAt, LastChangedBy, LastChangedAt, LocalLastChangedAt;
+  field ( mandatory : create, readonly : update ) CompanyCode, ValidFrom;
+  field ( mandatory ) CompanyName, Country, Currency;
+
+  create;
+  update;
+  delete ( features : instance );
+
+  draft action Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare { validation ValidateComp; }
+
+  static action UploadFile deep parameter ZA_TXO_UPLOAD_PARAM;
+  static action Atualizar;
+
+  determination SetDefaults on modify { create; field CompanyCode, Country, Currency, ChartOfAccounts; }
+
+  validation ValidateComp on save { create; field CompanyName, Country, Currency, ValidTo; }
+
+  mapping for ztxo_comp
+  {
+    CompUuid           = comp_uuid;
+    CompanyCode        = company_code;
+    CompanyName        = company_name;
+    Country            = country;
+    Currency           = currency;
+    ChartOfAccounts    = chart_of_accounts;
+    Origin             = origin;
+    ValidFrom          = valid_from;
+    ValidTo            = valid_to;
+    Status             = status;
+    CreatedBy          = created_by;
+    CreatedAt          = created_at;
+    LastChangedBy      = last_changed_by;
+    LastChangedAt      = last_changed_at;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}

@@ -1,0 +1,11 @@
+CLASS zbp_r_txo_approval DEFINITION
+  PUBLIC
+  ABSTRACT
+  FINAL
+  FOR BEHAVIOR OF zr_txo_approval.
+ENDCLASS.
+
+
+CLASS zbp_r_txo_approval IMPLEMENTATION.
+ENDCLASS.
+

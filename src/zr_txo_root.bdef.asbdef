@@ -1,0 +1,57 @@
+managed implementation in class zbp_r_txo_root unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZR_TXO_ROOT alias Root
+persistent table ztxo_root
+draft table ztxo_root_d
+with additional save
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master ( global )
+{
+  field ( numbering : managed, readonly ) RootUuid;
+  field ( readonly ) Status, CreatedBy, CreatedAt, LastChangedBy, LastChangedAt, LocalLastChangedAt;
+  field ( mandatory ) RootCnpj, GroupName, Description, ProfileType, ValidFrom;
+
+  create;
+  update;
+  delete ( features : instance );
+
+  action ( features : instance ) requestApproval parameter ZA_TXO_REASON result [1] $self;
+  action ( features : instance ) approve         parameter ZA_TXO_REASON result [1] $self;
+  action ( features : instance ) reject          parameter ZA_TXO_REASON result [1] $self;
+  action ( features : instance ) approveL1       parameter ZA_TXO_REASON result [1] $self;
+  action ( features : instance ) inactivate      parameter ZA_TXO_REASON result [1] $self;
+  action ( features : instance ) reactivate      parameter ZA_TXO_REASON result [1] $self;
+
+  draft action Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare { validation ValidateRoot; }
+
+  static action UploadFile deep parameter ZA_TXO_UPLOAD_PARAM;
+  static action Atualizar;
+
+  determination SetInitialStatus on modify { create; }
+
+  validation ValidateRoot on save { create; field RootCnpj, Description, ProfileType, ValidFrom, ValidTo; }
+
+  mapping for ztxo_root
+  {
+    RootUuid           = root_uuid;
+    RootCnpj           = root_cnpj;
+    GroupName          = group_name;
+    Description        = description;
+    ProfileType        = profile_type;
+    ValidFrom          = valid_from;
+    ValidTo            = valid_to;
+    Status             = status;
+    CreatedBy          = created_by;
+    CreatedAt          = created_at;
+    LastChangedBy      = last_changed_by;
+    LastChangedAt      = last_changed_at;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}

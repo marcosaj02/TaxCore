@@ -1,0 +1,117 @@
+projection;
+strict ( 2 );
+use draft;
+
+define behavior for ZC_TXO_CNPJ alias Cnpj
+{
+  use create;
+  use update;
+  use delete;
+
+  use association _Ie { create; with draft; }
+  use association _Im { create; with draft; }
+  use association _Addr { create; with draft; }
+  use association _Signat { create; with draft; }
+  use association _OrgMap { create; with draft; }
+  use association _AccLink { create; with draft; }
+
+  use action Edit;
+  use action Activate;
+  use action Discard;
+  use action Resume;
+  use action Prepare;
+  use action requestApproval;
+  use action approve;
+  use action reject;
+  use action approveL1;
+  use action inactivate;
+  use action reactivate;
+  use action correctCnpj;
+  use action newVersion;
+  use action Atualizar;
+  use action UploadFile;
+}
+
+define behavior for ZC_TXO_ORGMAP alias OrgMap
+{
+  use update;
+  use delete;
+
+  use association _Cnpj { with draft; }
+
+  use action requestApproval;
+  use action approve;
+  use action reject;
+
+  use action UploadFile;
+}
+
+define behavior for ZC_TXO_ACCLINK alias AccLink
+{
+  use update;
+  use delete;
+
+  use association _Cnpj { with draft; }
+
+  use action requestApproval;
+  use action approve;
+  use action reject;
+
+  use action UploadFile;
+}
+
+define behavior for ZC_TXO_SIGNAT alias Signat
+{
+  use update;
+  use delete;
+
+  use association _Cnpj { with draft; }
+
+  use action requestApproval;
+  use action approve;
+  use action reject;
+
+  use action UploadFile;
+}
+
+define behavior for ZC_TXO_ADDR alias Addr
+{
+  use update;
+  use delete;
+
+  use association _Cnpj { with draft; }
+
+  use action requestApproval;
+  use action approve;
+  use action reject;
+
+  use action UploadFile;
+}
+
+define behavior for ZC_TXO_IM alias Im
+{
+  use update;
+  use delete;
+
+  use association _Cnpj { with draft; }
+
+  use action requestApproval;
+  use action approve;
+  use action reject;
+
+  use action UploadFile;
+}
+
+define behavior for ZC_TXO_IE alias Ie
+{
+  use update;
+  use delete;
+
+  use association _Cnpj { with draft; }
+
+  use action requestApproval;
+  use action approve;
+  use action reject;
+
+  use action UploadFile;
+}

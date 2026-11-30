@@ -1,0 +1,118 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: {
+  typeName: 'UPLOAD JOB',
+  typeNamePlural: 'UPLOAD JOB - Cargas em massa',
+  title: { type: #STANDARD, value: 'FileName' },
+  description: { type: #STANDARD, value: 'EntityType' }
+}
+annotate entity ZC_TXO_UPLJOB with
+{
+  @UI.facet: [
+    { id: 'Geral', purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE, label: 'Arquivo', position: 10 },
+    { id: 'Resumo', purpose: #STANDARD, type: #FIELDGROUP_REFERENCE, label: 'Resumo da validação', position: 20, targetQualifier: 'Resumo' },
+    { id: 'Itens', purpose: #STANDARD, type: #LINEITEM_REFERENCE, label: 'Linhas da carga', position: 30, targetElement: '_Item' },
+    { id: 'Admin', purpose: #STANDARD, type: #FIELDGROUP_REFERENCE, label: 'Administração', position: 40, targetQualifier: 'Admin' }
+  ]
+  @UI.hidden: true
+  JobUuid;
+
+  @EndUserText.label: 'Entidade'
+  @UI: { lineItem: [ { position: 10, importance: #HIGH },
+                     { type: #FOR_ACTION, dataAction: 'Atualizar', label: 'Atualizar' },
+                     { type: #FOR_ACTION, dataAction: 'CommitLoad', label: 'Efetivar carga' },
+                     { type: #FOR_ACTION, dataAction: 'ApproveLoad', label: 'Aprovar carga' },
+                     { type: #FOR_ACTION, dataAction: 'RejectLoad', label: 'Rejeitar carga' },
+                     { type: #FOR_ACTION, dataAction: 'CancelLoad', label: 'Cancelar carga' },
+                     { type: #FOR_ACTION, dataAction: 'Validate', label: 'Validar arquivo' } ],
+         identification: [ { position: 10 },
+                           { type: #FOR_ACTION, dataAction: 'CommitLoad', label: 'Efetivar carga' },
+                     { type: #FOR_ACTION, dataAction: 'ApproveLoad', label: 'Aprovar carga' },
+                     { type: #FOR_ACTION, dataAction: 'RejectLoad', label: 'Rejeitar carga' },
+                     { type: #FOR_ACTION, dataAction: 'CancelLoad', label: 'Cancelar carga' },
+                           { type: #FOR_ACTION, dataAction: 'Validate', label: 'Validar arquivo' } ],
+         selectionField: [ { position: 10 } ] }
+  EntityType;
+
+  @EndUserText.label: 'Arquivo (XLSX ou CSV)'
+  @UI: { identification: [ { position: 20 } ] }
+  FileContent;
+
+  @EndUserText.label: 'Nome do arquivo'
+  @UI: { lineItem: [ { position: 20, importance: #HIGH } ],
+         identification: [ { position: 30 } ] }
+  FileName;
+
+  @EndUserText.label: 'Tipo'
+  @UI: { lineItem: [ { position: 30, importance: #MEDIUM } ],
+         identification: [ { position: 40 } ] }
+  FileType;
+
+  @UI.hidden: true
+  MimeType;
+
+  @EndUserText.label: 'Canal'
+  @UI.hidden: true
+  Channel;
+
+  @EndUserText.label: 'Estratégia'
+  @UI: { identification: [ { position: 50 } ] }
+  Strategy;
+
+  @EndUserText.label: 'Status'
+  @UI: { lineItem: [ { position: 40, importance: #HIGH } ],
+         selectionField: [ { position: 20 } ],
+         fieldGroup: [ { qualifier: 'Resumo', position: 10 } ] }
+  Status;
+
+  @EndUserText.label: 'Total de linhas'
+  @UI: { lineItem: [ { position: 50, importance: #MEDIUM } ],
+         fieldGroup: [ { qualifier: 'Resumo', position: 20 } ] }
+  TotalRows;
+
+  @EndUserText.label: 'Linhas válidas'
+  @UI: { lineItem: [ { position: 60, importance: #MEDIUM } ],
+         fieldGroup: [ { qualifier: 'Resumo', position: 30 } ] }
+  ValidRows;
+
+  @EndUserText.label: 'Linhas com erro'
+  @UI: { lineItem: [ { position: 70, importance: #MEDIUM } ],
+         fieldGroup: [ { qualifier: 'Resumo', position: 40 } ] }
+  ErrorRows;
+
+  @EndUserText.label: 'Início do processamento'
+  @UI.fieldGroup: [ { qualifier: 'Resumo', position: 50 } ]
+  StartedAt;
+
+  @EndUserText.label: 'Fim do processamento'
+  @UI.fieldGroup: [ { qualifier: 'Resumo', position: 60 } ]
+  FinishedAt;
+
+  @EndUserText.label: 'Mensagem de erro'
+  @UI: { lineItem: [ { position: 45, importance: #HIGH } ],
+         fieldGroup: [ { qualifier: 'Resumo', position: 70 } ] }
+  ErrorText;
+
+  @EndUserText.label: 'Correlation ID'
+  @UI.fieldGroup: [ { qualifier: 'Admin', position: 10 } ]
+  CorrelationId;
+
+  @EndUserText.label: 'Criado por'
+  @UI.fieldGroup: [ { qualifier: 'Admin', position: 20 } ]
+  CreatedBy;
+
+  @EndUserText.label: 'Criado em'
+  @UI: { lineItem: [ { position: 80, importance: #LOW } ],
+         fieldGroup: [ { qualifier: 'Admin', position: 30 } ] }
+  CreatedAt;
+
+  @EndUserText.label: 'Alterado por'
+  @UI.fieldGroup: [ { qualifier: 'Admin', position: 40 } ]
+  LastChangedBy;
+
+  @EndUserText.label: 'Alterado em'
+  @UI.fieldGroup: [ { qualifier: 'Admin', position: 50 } ]
+  LastChangedAt;
+
+  @UI.hidden: true
+  LocalLastChangedAt;
+}

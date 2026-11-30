@@ -1,0 +1,24 @@
+projection;
+strict ( 2 );
+use draft;
+
+define behavior for ZC_TXO_ROOT alias Root
+{
+  use create;
+  use update;
+  use delete;
+
+  use action Edit;
+  use action Activate;
+  use action Discard;
+  use action Resume;
+  use action Prepare;
+  use action Atualizar;
+  use action requestApproval;
+  use action approve;
+  use action reject;
+  use action approveL1;
+  use action inactivate;
+  use action reactivate;
+  use action UploadFile;
+}

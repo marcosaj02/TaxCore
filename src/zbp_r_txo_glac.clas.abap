@@ -1,0 +1,11 @@
+CLASS zbp_r_txo_glac DEFINITION
+  PUBLIC
+  ABSTRACT
+  FINAL
+  FOR BEHAVIOR OF zr_txo_glac.
+ENDCLASS.
+
+
+CLASS zbp_r_txo_glac IMPLEMENTATION.
+ENDCLASS.
+

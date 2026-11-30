@@ -1,0 +1,80 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: {
+  typeName: 'CNPJ ROOT',
+  typeNamePlural: 'CNPJ ROOT - Raiz de CNPJ',
+  title: { type: #STANDARD, value: 'RootCnpj' },
+  description: { type: #STANDARD, value: 'GroupName' }
+}
+annotate entity ZC_TXO_ROOT with
+{
+  @UI.facet: [
+    { id: 'Geral', purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE, label: 'Dados gerais', position: 10 },
+    { id: 'Admin', purpose: #STANDARD, type: #FIELDGROUP_REFERENCE, label: 'Administração', position: 20, targetQualifier: 'Admin' }
+  ]
+  @UI.hidden: true
+  RootUuid;
+
+  @EndUserText.label: 'Raiz do CNPJ'
+  @UI: { lineItem: [ { position: 10, importance: #HIGH },
+                     { type: #FOR_ACTION, dataAction: 'UploadFile', label: 'Carregar arquivo (XLSX/CSV/JSON)' },
+                     { type: #FOR_ACTION, dataAction: 'Atualizar', label: 'Atualizar' } ],
+         identification: [ { position: 10 },
+                           { type: #FOR_ACTION, dataAction: 'requestApproval', label: 'Solicitar aprovação', position: 20 },
+                           { type: #FOR_ACTION, dataAction: 'approveL1',       label: 'Aprovar nível 1 (fiscal)', position: 25 },
+                            { type: #FOR_ACTION, dataAction: 'approve',         label: 'Aprovar (nível 2)',  position: 30 },
+                           { type: #FOR_ACTION, dataAction: 'reject',          label: 'Rejeitar',            position: 40 },
+                           { type: #FOR_ACTION, dataAction: 'inactivate',      label: 'Inativar',            position: 50 },
+                           { type: #FOR_ACTION, dataAction: 'reactivate',      label: 'Reativar',            position: 60 } ],
+         selectionField: [ { position: 10 } ] }
+  RootCnpj;
+
+  @EndUserText.label: 'Grupo'
+  @UI: { lineItem: [ { position: 20, importance: #HIGH } ],
+         identification: [ { position: 20 } ],
+         selectionField: [ { position: 20 } ] }
+  GroupName;
+
+  @EndUserText.label: 'Descrição'
+  @UI: { identification: [ { position: 30 } ] }
+  Description;
+
+  @EndUserText.label: 'Tipo de perfil'
+  @UI: { lineItem: [ { position: 30, importance: #MEDIUM } ],
+         identification: [ { position: 40 } ] }
+  ProfileType;
+
+  @EndUserText.label: 'Válido de'
+  @UI: { lineItem: [ { position: 40, importance: #MEDIUM } ],
+         identification: [ { position: 50 } ] }
+  ValidFrom;
+
+  @EndUserText.label: 'Válido até'
+  @UI: { lineItem: [ { position: 50, importance: #MEDIUM } ],
+         identification: [ { position: 60 } ] }
+  ValidTo;
+
+  @EndUserText.label: 'Status'
+  @UI: { lineItem: [ { position: 60, importance: #HIGH } ],
+         identification: [ { position: 70 } ],
+         selectionField: [ { position: 30 } ] }
+  Status;
+
+  @EndUserText.label: 'Criado por'
+  @UI.fieldGroup: [ { qualifier: 'Admin', position: 10 } ]
+  CreatedBy;
+
+  @EndUserText.label: 'Criado em'
+  @UI.fieldGroup: [ { qualifier: 'Admin', position: 20 } ]
+  CreatedAt;
+
+  @EndUserText.label: 'Alterado por'
+  @UI.fieldGroup: [ { qualifier: 'Admin', position: 30 } ]
+  LastChangedBy;
+
+  @EndUserText.label: 'Alterado em'
+  @UI.fieldGroup: [ { qualifier: 'Admin', position: 40 } ]
+  LastChangedAt;
+
+  @UI.hidden: true
+  LocalLastChangedAt;
+}

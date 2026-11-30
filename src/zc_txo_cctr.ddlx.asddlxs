@@ -1,0 +1,85 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: {
+  typeName: 'CCTR',
+  typeNamePlural: 'CCTR - Centros de custo',
+  title: { type: #STANDARD, value: 'CostCenter' },
+  description: { type: #STANDARD, value: 'CostCenterName' }
+}
+annotate entity ZC_TXO_CCTR with
+{
+  @UI.facet: [
+    { id: 'Geral', purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE, label: 'Dados gerais', position: 10 },
+    { id: 'Admin', purpose: #STANDARD, type: #FIELDGROUP_REFERENCE, label: 'Administração', position: 20, targetQualifier: 'Admin' }
+  ]
+  @UI.hidden: true
+  CctrUuid;
+
+  @EndUserText.label: 'Área de controladoria'
+  @UI: { lineItem: [ { position: 10, importance: #HIGH },
+                     { type: #FOR_ACTION, dataAction: 'UploadFile', label: 'Carregar arquivo (XLSX/CSV/JSON)' },
+                     { type: #FOR_ACTION, dataAction: 'Atualizar', label: 'Atualizar' } ],
+         identification: [ { position: 10 } ],
+         selectionField: [ { position: 10 } ] }
+  ControllingArea;
+
+  @EndUserText.label: 'Centro de custo'
+  @UI: { lineItem: [ { position: 20, importance: #HIGH } ],
+         identification: [ { position: 20 } ],
+         selectionField: [ { position: 20 } ] }
+  CostCenter;
+
+  @EndUserText.label: 'Nome'
+  @UI: { lineItem: [ { position: 30, importance: #HIGH } ],
+         identification: [ { position: 30 } ] }
+  CostCenterName;
+
+  @EndUserText.label: 'Empresa'
+  @UI: { lineItem: [ { position: 40, importance: #HIGH } ],
+         identification: [ { position: 40 } ],
+         selectionField: [ { position: 30 } ] }
+  CompanyCode;
+
+  @EndUserText.label: 'Centro de lucro'
+  @UI: { lineItem: [ { position: 50, importance: #MEDIUM } ],
+         identification: [ { position: 50 } ] }
+  ProfitCenter;
+
+  @EndUserText.label: 'Origem'
+  @UI: { identification: [ { position: 60 } ] }
+  Origin;
+
+  @EndUserText.label: 'Válido de'
+  @UI: { lineItem: [ { position: 60, importance: #HIGH } ],
+         identification: [ { position: 70 } ] }
+  ValidFrom;
+
+  @EndUserText.label: 'Válido até'
+  @UI: { lineItem: [ { position: 70, importance: #MEDIUM } ],
+         identification: [ { position: 80 } ] }
+  ValidTo;
+
+  @EndUserText.label: 'Status'
+  @UI: { lineItem: [ { position: 80, importance: #HIGH } ],
+         identification: [ { position: 90 } ],
+         selectionField: [ { position: 40 } ] }
+  Status;
+
+  @EndUserText.label: 'Criado por'
+  @UI.fieldGroup: [ { qualifier: 'Admin', position: 10 } ]
+  CreatedBy;
+
+  @EndUserText.label: 'Criado em'
+  @UI.fieldGroup: [ { qualifier: 'Admin', position: 20 } ]
+  CreatedAt;
+
+  @EndUserText.label: 'Alterado por'
+  @UI.fieldGroup: [ { qualifier: 'Admin', position: 30 } ]
+  LastChangedBy;
+
+  @EndUserText.label: 'Alterado em'
+  @UI.fieldGroup: [ { qualifier: 'Admin', position: 40 } ]
+  LastChangedAt;
+
+  @UI.hidden: true
+  LocalLastChangedAt;
+}

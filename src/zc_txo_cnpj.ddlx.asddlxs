@@ -1,0 +1,128 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: {
+  typeName: 'CNPJ',
+  typeNamePlural: 'CNPJ - Estabelecimento fiscal',
+  title: { type: #STANDARD, value: 'Cnpj' },
+  description: { type: #STANDARD, value: 'LegalName' }
+}
+annotate entity ZC_TXO_CNPJ with
+{
+  @UI.facet: [
+    { id: 'Geral', purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE, label: 'Dados gerais', position: 10 },
+    { id: 'Ie', purpose: #STANDARD, type: #LINEITEM_REFERENCE, label: 'IE - Inscrições Estaduais', position: 15, targetElement: '_Ie' },
+    { id: 'Im', purpose: #STANDARD, type: #LINEITEM_REFERENCE, label: 'IM - Inscrições Municipais', position: 17, targetElement: '_Im' },
+    { id: 'Addr', purpose: #STANDARD, type: #LINEITEM_REFERENCE, label: 'ADDR - Endereços', position: 18, targetElement: '_Addr' },
+    { id: 'Signat', purpose: #STANDARD, type: #LINEITEM_REFERENCE, label: 'SIGNAT - Responsáveis / Signatários', position: 19, targetElement: '_Signat' },
+    { id: 'OrgMap', purpose: #STANDARD, type: #LINEITEM_REFERENCE, label: 'ORGMAP - Empresas e centros', position: 20, targetElement: '_OrgMap' },
+    { id: 'AccLink', purpose: #STANDARD, type: #LINEITEM_REFERENCE, label: 'ACCLINK - Vínculos contábeis', position: 21, targetElement: '_AccLink' },
+    { id: 'Admin', purpose: #STANDARD, type: #FIELDGROUP_REFERENCE, label: 'Administração', position: 20, targetQualifier: 'Admin' }
+  ]
+  @UI.hidden: true
+  CnpjUuid;
+
+  @UI.hidden: true
+  RootUuid;
+
+  @EndUserText.label: 'CNPJ'
+  @UI: { lineItem: [ { position: 10, importance: #HIGH },
+                     { type: #FOR_ACTION, dataAction: 'UploadFile', label: 'Carregar arquivo (XLSX/CSV/JSON)' },
+                     { type: #FOR_ACTION, dataAction: 'Atualizar', label: 'Atualizar' } ],
+         identification: [ { position: 10 },
+                          { type: #FOR_ACTION, dataAction: 'requestApproval', label: 'Solicitar aprovação', position: 20 },
+                          { type: #FOR_ACTION, dataAction: 'approveL1',       label: 'Aprovar nível 1 (fiscal)', position: 25 },
+                           { type: #FOR_ACTION, dataAction: 'approve',         label: 'Aprovar (nível 2)',  position: 30 },
+                          { type: #FOR_ACTION, dataAction: 'reject',          label: 'Rejeitar',            position: 40 },
+                          { type: #FOR_ACTION, dataAction: 'inactivate',      label: 'Inativar',            position: 50 },
+                          { type: #FOR_ACTION, dataAction: 'reactivate',      label: 'Reativar',            position: 60 },
+                          { type: #FOR_ACTION, dataAction: 'correctCnpj',     label: 'Corrigir número do CNPJ', position: 70 },
+                          { type: #FOR_ACTION, dataAction: 'newVersion',      label: 'Encerrar versão (nova vigência)', position: 80 } ],
+         selectionField: [ { position: 10 } ] }
+  Cnpj;
+
+  @EndUserText.label: 'Raiz (8 posições)'
+  @UI: { lineItem: [ { position: 20, importance: #MEDIUM } ],
+         identification: [ { position: 20 } ] }
+  CnpjRoot;
+
+  @EndUserText.label: 'Ordem'
+  @UI: { identification: [ { position: 30 } ] }
+  CnpjOrder;
+
+  @EndUserText.label: 'Matriz'
+  @UI: { lineItem: [ { position: 30, importance: #MEDIUM } ],
+         identification: [ { position: 40 } ] }
+  IsHq;
+
+  @EndUserText.label: 'Razão social'
+  @UI: { lineItem: [ { position: 40, importance: #HIGH } ],
+         identification: [ { position: 50 } ] }
+  LegalName;
+
+  @EndUserText.label: 'Nome fantasia'
+  @UI: { identification: [ { position: 60 } ] }
+  TradeName;
+
+  @EndUserText.label: 'UF'
+  @UI: { lineItem: [ { position: 50, importance: #MEDIUM } ],
+         identification: [ { position: 70 } ],
+         selectionField: [ { position: 20 } ] }
+  Uf;
+
+  @EndUserText.label: 'Município (IBGE)'
+  @UI: { identification: [ { position: 80 } ] }
+  MunicipalityCode;
+
+  @EndUserText.label: 'CNAE principal'
+  @UI: { identification: [ { position: 90 } ] }
+  CnaeMain;
+
+  @EndUserText.label: 'Natureza jurídica'
+  @UI: { identification: [ { position: 100 } ] }
+  LegalNature;
+
+  @EndUserText.label: 'Regime tributário'
+  @UI: { identification: [ { position: 110 } ] }
+  TaxRegime;
+
+  @EndUserText.label: 'CRT (NF-e)'
+  @UI: { identification: [ { position: 115 } ] }
+  Crt;
+
+  @EndUserText.label: 'E-mail fiscal'
+  @UI: { identification: [ { position: 120 } ] }
+  FiscalEmail;
+
+  @EndUserText.label: 'Válido de'
+  @UI: { lineItem: [ { position: 60, importance: #MEDIUM } ],
+         identification: [ { position: 130 } ] }
+  ValidFrom;
+
+  @EndUserText.label: 'Válido até'
+  @UI: { identification: [ { position: 140 } ] }
+  ValidTo;
+
+  @EndUserText.label: 'Status'
+  @UI: { lineItem: [ { position: 70, importance: #HIGH } ],
+         identification: [ { position: 150 } ],
+         selectionField: [ { position: 30 } ] }
+  Status;
+
+  @EndUserText.label: 'Criado por'
+  @UI.fieldGroup: [ { qualifier: 'Admin', position: 10 } ]
+  CreatedBy;
+
+  @EndUserText.label: 'Criado em'
+  @UI.fieldGroup: [ { qualifier: 'Admin', position: 20 } ]
+  CreatedAt;
+
+  @EndUserText.label: 'Alterado por'
+  @UI.fieldGroup: [ { qualifier: 'Admin', position: 30 } ]
+  LastChangedBy;
+
+  @EndUserText.label: 'Alterado em'
+  @UI.fieldGroup: [ { qualifier: 'Admin', position: 40 } ]
+  LastChangedAt;
+
+  @UI.hidden: true
+  LocalLastChangedAt;
+}

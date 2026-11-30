@@ -1,0 +1,51 @@
+@Metadata.layer: #CUSTOMER
+@UI.headerInfo: { typeName: 'Região (UF)', typeNamePlural: 'Regiões (UF)',
+                  title: { type: #STANDARD, value: 'Region' },
+                  description: { type: #STANDARD, value: 'RegionName' } }
+annotate entity ZC_TXO_REGION with
+{
+  @UI.facet: [ { id: 'General', type: #IDENTIFICATION_REFERENCE, label: 'Dados da região', position: 10 } ]
+
+  @UI.hidden: true
+  RegionUuid;
+
+  @EndUserText.label: 'País'
+  @UI: { lineItem: [ { position: 10, importance: #HIGH },
+                     { type: #FOR_ACTION, dataAction: 'Atualizar', label: 'Atualizar' } ],
+         identification: [ { position: 10 } ],
+         selectionField: [ { position: 10 } ] }
+  Country;
+
+  @EndUserText.label: 'Região (UF)'
+  @UI: { lineItem: [ { position: 20, importance: #HIGH } ],
+         identification: [ { position: 20 } ],
+         selectionField: [ { position: 20 } ] }
+  Region;
+
+  @EndUserText.label: 'Nome'
+  @UI: { lineItem: [ { position: 30, importance: #HIGH } ],
+         identification: [ { position: 30 } ] }
+  RegionName;
+
+  @EndUserText.label: 'Grupo (região geográfica)'
+  @UI: { lineItem: [ { position: 40, importance: #MEDIUM } ],
+         identification: [ { position: 40 } ] }
+  GroupName;
+
+  @EndUserText.label: 'Ativa (X = sim)'
+  @UI: { lineItem: [ { position: 50, importance: #HIGH } ],
+         identification: [ { position: 50 } ],
+         selectionField: [ { position: 30 } ] }
+  IsActive;
+
+  @UI.hidden: true
+  CreatedBy;
+  @UI.hidden: true
+  CreatedAt;
+  @UI.hidden: true
+  LastChangedBy;
+  @UI.hidden: true
+  LastChangedAt;
+  @UI.hidden: true
+  LocalLastChangedAt;
+}

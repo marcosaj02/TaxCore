@@ -1,0 +1,11 @@
+CLASS zbp_r_txo_cctr DEFINITION
+  PUBLIC
+  ABSTRACT
+  FINAL
+  FOR BEHAVIOR OF zr_txo_cctr.
+ENDCLASS.
+
+
+CLASS zbp_r_txo_cctr IMPLEMENTATION.
+ENDCLASS.
+

@@ -1,0 +1,11 @@
+CLASS zbp_r_txo_region DEFINITION
+  PUBLIC
+  ABSTRACT
+  FINAL
+  FOR BEHAVIOR OF zr_txo_region.
+ENDCLASS.
+
+
+CLASS zbp_r_txo_region IMPLEMENTATION.
+ENDCLASS.
+

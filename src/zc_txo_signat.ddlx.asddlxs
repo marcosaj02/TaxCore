@@ -1,0 +1,85 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: {
+  typeName: 'SIGNAT',
+  typeNamePlural: 'SIGNAT - Responsável / Signatário',
+  title: { type: #STANDARD, value: 'PersonName' },
+  description: { type: #STANDARD, value: 'RoleCode' }
+}
+annotate entity ZC_TXO_SIGNAT with
+{
+  @UI.facet: [
+    { id: 'Geral', purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE, label: 'Dados gerais', position: 10 }
+  ]
+  @UI.hidden: true
+  SigUuid;
+
+  @UI.hidden: true
+  CnpjUuid;
+
+  @EndUserText.label: 'Nome'
+  @UI: { lineItem: [ { position: 10, importance: #HIGH },
+                     { type: #FOR_ACTION, dataAction: 'UploadFile', label: 'Carregar arquivo (XLSX/CSV/JSON)' } ],
+         identification: [ { position: 10 },
+                           { type: #FOR_ACTION, dataAction: 'requestApproval', label: 'Solicitar aprovação', position: 200 },
+                           { type: #FOR_ACTION, dataAction: 'approve',         label: 'Aprovar',             position: 210 },
+                           { type: #FOR_ACTION, dataAction: 'reject',          label: 'Rejeitar',            position: 220 } ] }
+  PersonName;
+
+  // LGPD: a lista mostra o CPF mascarado; o CPF completo só aparece no detalhe
+  @EndUserText.label: 'CPF'
+  @UI: { identification: [ { position: 20 } ] }
+  Cpf;
+
+  @EndUserText.label: 'CPF (mascarado)'
+  @UI: { lineItem: [ { position: 20, importance: #HIGH } ] }
+  CpfMasked;
+
+  @EndUserText.label: 'Função'
+  @UI: { lineItem: [ { position: 30, importance: #HIGH } ],
+         identification: [ { position: 30 } ] }
+  RoleCode;
+
+  @EndUserText.label: 'E-mail'
+  @UI: { lineItem: [ { position: 40, importance: #MEDIUM } ],
+         identification: [ { position: 40 } ] }
+  Email;
+
+  @EndUserText.label: 'Telefone'
+  @UI: { identification: [ { position: 50 } ] }
+  Phone;
+
+  @EndUserText.label: 'Principal (X)'
+  @UI: { lineItem: [ { position: 50, importance: #HIGH } ],
+         identification: [ { position: 60 } ] }
+  IsPrimary;
+
+  @EndUserText.label: 'Válido de'
+  @UI: { lineItem: [ { position: 60, importance: #HIGH } ],
+         identification: [ { position: 70 } ] }
+  ValidFrom;
+
+  @EndUserText.label: 'Válido até'
+  @UI: { lineItem: [ { position: 70, importance: #MEDIUM } ],
+         identification: [ { position: 80 } ] }
+  ValidTo;
+
+  @EndUserText.label: 'Status'
+  @UI: { lineItem: [ { position: 80, importance: #HIGH } ],
+         identification: [ { position: 90 } ] }
+  Status;
+
+  @UI.hidden: true
+  CreatedBy;
+
+  @UI.hidden: true
+  CreatedAt;
+
+  @UI.hidden: true
+  LastChangedBy;
+
+  @UI.hidden: true
+  LastChangedAt;
+
+  @UI.hidden: true
+  LocalLastChangedAt;
+}

@@ -1,0 +1,85 @@
+managed implementation in class zbp_r_txo_upljob unique;
+strict ( 2 );
+
+define behavior for ZR_TXO_UPLJOB alias Job
+persistent table ztxo_upljob
+etag master LocalLastChangedAt
+lock master
+authorization master ( global )
+{
+  field ( numbering : managed, readonly ) JobUuid;
+  field ( readonly ) Channel, FileType, Strategy, Status,
+                     TotalRows, ValidRows, ErrorRows, StartedAt, FinishedAt,
+                     ErrorText, CorrelationId,
+                     CreatedBy, CreatedAt, LastChangedBy, LastChangedAt, LocalLastChangedAt;
+  field ( mandatory : create ) EntityType, FileName, FileContent;
+
+  create;
+  internal update;
+  delete;
+
+  association _Item { internal create; }
+
+  action ( features : instance ) Validate   result [1] $self;
+  action ( features : instance ) CommitLoad result [1] $self;
+  action ( features : instance ) ApproveLoad parameter ZA_TXO_REASON result [1] $self;
+  action ( features : instance ) RejectLoad  parameter ZA_TXO_REASON result [1] $self;
+  action ( features : instance ) CancelLoad  parameter ZA_TXO_REASON result [1] $self;
+  static action Atualizar;
+
+  determination SetDefaults on modify { create; field FileName; }
+
+  validation ValidateFile on save { create; field EntityType, FileName, FileContent; }
+
+  mapping for ztxo_upljob
+  {
+    JobUuid            = job_uuid;
+    EntityType         = entity_type;
+    Channel            = channel;
+    FileName           = file_name;
+    FileType           = file_type;
+    MimeType           = mime_type;
+    FileContent        = file_content;
+    Strategy           = strategy;
+    Status             = status;
+    TotalRows          = total_rows;
+    ValidRows          = valid_rows;
+    ErrorRows          = error_rows;
+    StartedAt          = started_at;
+    FinishedAt         = finished_at;
+    ErrorText          = error_text;
+    CorrelationId      = correlation_id;
+    CreatedBy          = created_by;
+    CreatedAt          = created_at;
+    LastChangedBy      = last_changed_by;
+    LastChangedAt      = last_changed_at;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}
+
+define behavior for ZR_TXO_UPLITEM alias Item
+persistent table ztxo_uplitem
+with additional save
+lock dependent by _Job
+authorization dependent by _Job
+{
+  field ( numbering : managed, readonly ) ItemUuid;
+  field ( readonly ) JobUuid;
+
+  internal update;
+  delete;
+
+  association _Job;
+
+  mapping for ztxo_uplitem
+  {
+    ItemUuid    = item_uuid;
+    JobUuid     = job_uuid;
+    RowNo       = row_no;
+    Action      = action;
+    Status      = status;
+    PayloadJson = payload_json;
+    ErrorText   = error_text;
+    TargetUuid  = target_uuid;
+  }
+}

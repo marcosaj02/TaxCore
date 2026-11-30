@@ -1,0 +1,37 @@
+managed implementation in class zbp_r_txo_approval unique;
+strict ( 2 );
+
+define behavior for ZR_TXO_APPROVAL alias Approval
+persistent table ztxo_approval
+etag master LocalLastChangedAt
+lock master
+authorization master ( global )
+{
+  field ( numbering : managed, readonly ) ApprUuid;
+  field ( readonly ) CreatedBy, CreatedAt, LastChangedBy, LastChangedAt, LocalLastChangedAt;
+
+  // Criada e decidida so por codigo (as acoes do CNPJ). A projecao nao expoe create nem update.
+  create;
+  update;
+
+  mapping for ztxo_approval
+  {
+    ApprUuid           = appr_uuid;
+    ObjectType         = object_type;
+    ObjectUuid         = object_uuid;
+    ChangeType         = change_type;
+    Reason             = reason;
+    RequestedBy        = requested_by;
+    RequestedAt        = requested_at;
+    DecidedBy          = decided_by;
+    DecidedAt          = decided_at;
+    DecisionComment    = decision_comment;
+    Status             = status;
+    PayloadJson        = payload_json;
+    CreatedBy          = created_by;
+    CreatedAt          = created_at;
+    LastChangedBy      = last_changed_by;
+    LastChangedAt      = last_changed_at;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}

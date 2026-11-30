@@ -1,0 +1,407 @@
+managed implementation in class zbp_r_txo_cnpj unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZR_TXO_CNPJ alias Cnpj
+persistent table ztxo_cnpj
+draft table ztxo_cnpj_d
+with additional save
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master ( global )
+{
+  field ( numbering : managed, readonly ) CnpjUuid;
+  field ( readonly ) RootUuid, CnpjRoot, CnpjOrder, IsHq, Status,
+                     CreatedBy, CreatedAt, LastChangedBy, LastChangedAt, LocalLastChangedAt;
+  field ( mandatory : create, readonly : update ) Cnpj;
+  field ( mandatory ) ValidFrom;
+
+  create;
+  update;
+  delete ( features : instance );
+
+  association _Ie { create; with draft; }
+  association _Im { create; with draft; }
+  association _Addr { create; with draft; }
+  association _Signat { create; with draft; }
+  association _OrgMap { create; with draft; }
+  association _AccLink { create; with draft; }
+
+  draft action ( features : instance ) Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  static action Atualizar;
+  draft determine action Prepare
+  {
+    validation ValidateCnpj;
+    validation ValidateCrt;
+    validation ValidateRootLink;
+    validation ValidateValidity;
+    validation Ie~ValidateIe;
+    validation Ie~ValidateIeValidity;
+    validation Ie~ValidateIeDefault;
+    validation Im~ValidateIm;
+    validation Im~ValidateImValidity;
+    validation Addr~ValidateAddr;
+    validation Addr~ValidateAddrValidity;
+    validation Signat~ValidateSignat;
+    validation Signat~ValidateSignatValidity;
+    validation OrgMap~ValidateOrgMap;
+    validation OrgMap~ValidateOrgMapValidity;
+    validation AccLink~ValidateAccLink;
+    validation AccLink~ValidateAccLinkValidity;
+  }
+
+  static action UploadFile deep parameter ZA_TXO_UPLOAD_PARAM;
+
+  action ( features : instance ) requestApproval parameter ZA_TXO_REASON result [1] $self;
+  action ( features : instance ) approve         parameter ZA_TXO_REASON result [1] $self;
+  action ( features : instance ) reject          parameter ZA_TXO_REASON result [1] $self;
+  action ( features : instance ) approveL1       parameter ZA_TXO_REASON result [1] $self;
+  action ( features : instance ) inactivate      parameter ZA_TXO_REASON result [1] $self;
+  action ( features : instance ) reactivate      parameter ZA_TXO_REASON result [1] $self;
+  action ( features : instance ) correctCnpj     parameter ZA_TXO_CNPJ_FIX result [1] $self;
+  action ( features : instance ) newVersion      parameter ZA_TXO_NEWVERSION result [1] $self;
+
+  determination SetInitialStatus on modify { create; }
+  determination DeriveFromCnpj   on modify { field Cnpj; }
+
+  validation ValidateCnpj     on save { create; field Cnpj; }
+  validation ValidateCrt      on save { create; field TaxRegime, Crt, CnaeMain; }
+  validation ValidateRootLink on save { create; field Cnpj, RootUuid, ValidFrom, ValidTo; }
+  validation ValidateValidity on save { create; field Cnpj, ValidFrom, ValidTo; }
+
+  mapping for ztxo_cnpj
+  {
+    CnpjUuid           = cnpj_uuid;
+    RootUuid           = root_uuid;
+    Cnpj               = cnpj;
+    CnpjRoot           = cnpj_root;
+    CnpjOrder          = cnpj_order;
+    IsHq               = is_hq;
+    LegalName          = legal_name;
+    TradeName          = trade_name;
+    Uf                 = uf;
+    MunicipalityCode   = municipality_code;
+    CnaeMain           = cnae_main;
+    LegalNature        = legal_nature;
+    TaxRegime          = tax_regime;
+    Crt                = crt;
+    FiscalEmail        = fiscal_email;
+    ValidFrom          = valid_from;
+    ValidTo            = valid_to;
+    Status             = status;
+    CreatedBy          = created_by;
+    CreatedAt          = created_at;
+    LastChangedBy      = last_changed_by;
+    LastChangedAt      = last_changed_at;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}
+
+define behavior for ZR_TXO_ORGMAP alias OrgMap
+persistent table ztxo_orgmap
+draft table ztxo_orgmap_d
+with additional save
+etag master LocalLastChangedAt
+lock dependent by _Cnpj
+authorization dependent by _Cnpj
+{
+  field ( numbering : managed, readonly ) MapUuid;
+  field ( readonly ) CnpjUuid, Status,
+                     CreatedBy, CreatedAt, LastChangedBy, LastChangedAt, LocalLastChangedAt;
+  field ( mandatory ) CompanyCode, ValidFrom;
+
+  update;
+  delete ( features : instance );
+
+  association _Cnpj { with draft; }
+
+  action ( features : instance ) requestApproval parameter ZA_TXO_REASON result [1] $self;
+  action ( features : instance ) approve         parameter ZA_TXO_REASON result [1] $self;
+  action ( features : instance ) reject          parameter ZA_TXO_REASON result [1] $self;
+
+  static action UploadFile deep parameter ZA_TXO_UPLOAD_PARAM;
+
+  determination SetInitialStatus on modify { create; }
+  determination NormalizeOrgMap  on modify { field CompanyCode, Plant, FiscalUnit; }
+
+  validation ValidateOrgMap         on save { create; field CompanyCode, Plant, FiscalUnit, BusinessPlace, ValidFrom, ValidTo; }
+  validation ValidateOrgMapValidity on save { create; field CompanyCode, Plant, ValidFrom, ValidTo; }
+
+  mapping for ztxo_orgmap
+  {
+    MapUuid            = map_uuid;
+    CnpjUuid           = cnpj_uuid;
+    CompanyCode        = company_code;
+    Plant              = plant;
+    FiscalUnit         = fiscal_unit;
+    BusinessPlace      = business_place;
+    SourceSystem       = source_system;
+    ValidFrom          = valid_from;
+    ValidTo            = valid_to;
+    Status             = status;
+    CreatedBy          = created_by;
+    CreatedAt          = created_at;
+    LastChangedBy      = last_changed_by;
+    LastChangedAt      = last_changed_at;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}
+
+define behavior for ZR_TXO_ACCLINK alias AccLink
+persistent table ztxo_acclink
+draft table ztxo_acclink_d
+with additional save
+etag master LocalLastChangedAt
+lock dependent by _Cnpj
+authorization dependent by _Cnpj
+{
+  field ( numbering : managed, readonly ) AccUuid;
+  field ( readonly ) CnpjUuid, Status,
+                     CreatedBy, CreatedAt, LastChangedBy, LastChangedAt, LocalLastChangedAt;
+  field ( mandatory ) CompanyCode, ValidFrom;
+
+  update;
+  delete ( features : instance );
+
+  association _Cnpj { with draft; }
+
+  action ( features : instance ) requestApproval parameter ZA_TXO_REASON result [1] $self;
+  action ( features : instance ) approve         parameter ZA_TXO_REASON result [1] $self;
+  action ( features : instance ) reject          parameter ZA_TXO_REASON result [1] $self;
+
+  static action UploadFile deep parameter ZA_TXO_UPLOAD_PARAM;
+
+  determination SetInitialStatus on modify { create; }
+  determination NormalizeAccLink on modify { field CompanyCode, ControllingArea, CostCenter, Ledger, ChartOfAccounts, Currency, ValuationArea; }
+
+  validation ValidateAccLink         on save { create; field CompanyCode, ControllingArea, CostCenter, Ledger, ChartOfAccounts; }
+  validation ValidateAccLinkValidity on save { create; field CompanyCode, CostCenter, Ledger, ValidFrom, ValidTo; }
+
+  mapping for ztxo_acclink
+  {
+    AccUuid            = acc_uuid;
+    CnpjUuid           = cnpj_uuid;
+    CompanyCode        = company_code;
+    ControllingArea    = controlling_area;
+    CostCenter         = cost_center;
+    Ledger             = ledger;
+    ChartOfAccounts    = chart_of_accounts;
+    Currency           = currency;
+    ValuationArea      = valuation_area;
+    ValidFrom          = valid_from;
+    ValidTo            = valid_to;
+    Status             = status;
+    CreatedBy          = created_by;
+    CreatedAt          = created_at;
+    LastChangedBy      = last_changed_by;
+    LastChangedAt      = last_changed_at;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}
+
+define behavior for ZR_TXO_SIGNAT alias Signat
+persistent table ztxo_signat
+draft table ztxo_signat_d
+with additional save
+etag master LocalLastChangedAt
+lock dependent by _Cnpj
+authorization dependent by _Cnpj
+{
+  field ( numbering : managed, readonly ) SigUuid;
+  field ( readonly ) CnpjUuid, Status, CpfMasked,
+                     CreatedBy, CreatedAt, LastChangedBy, LastChangedAt, LocalLastChangedAt;
+  field ( mandatory ) PersonName, Cpf, RoleCode, ValidFrom;
+
+  update;
+  delete ( features : instance );
+
+  association _Cnpj { with draft; }
+
+  action ( features : instance ) requestApproval parameter ZA_TXO_REASON result [1] $self;
+  action ( features : instance ) approve         parameter ZA_TXO_REASON result [1] $self;
+  action ( features : instance ) reject          parameter ZA_TXO_REASON result [1] $self;
+
+  static action UploadFile deep parameter ZA_TXO_UPLOAD_PARAM;
+
+  determination SetInitialStatus on modify { create; }
+  determination NormalizeSignat  on modify { field Cpf, RoleCode, Email; }
+
+  validation ValidateSignat         on save { create; field PersonName, Cpf, RoleCode, Email, IsPrimary; }
+  validation ValidateSignatValidity on save { create; field Cpf, RoleCode, IsPrimary, ValidFrom, ValidTo; }
+
+  mapping for ztxo_signat
+  {
+    SigUuid            = sig_uuid;
+    CnpjUuid           = cnpj_uuid;
+    PersonName         = person_name;
+    Cpf                = cpf;
+    RoleCode           = role_code;
+    Email              = email;
+    Phone              = phone;
+    IsPrimary          = is_primary;
+    ValidFrom          = valid_from;
+    ValidTo            = valid_to;
+    Status             = status;
+    CreatedBy          = created_by;
+    CreatedAt          = created_at;
+    LastChangedBy      = last_changed_by;
+    LastChangedAt      = last_changed_at;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}
+
+define behavior for ZR_TXO_ADDR alias Addr
+persistent table ztxo_addr
+draft table ztxo_addr_d
+with additional save
+etag master LocalLastChangedAt
+lock dependent by _Cnpj
+authorization dependent by _Cnpj
+{
+  field ( numbering : managed, readonly ) AddrUuid;
+  field ( readonly ) CnpjUuid, Status,
+                     CreatedBy, CreatedAt, LastChangedBy, LastChangedAt, LocalLastChangedAt;
+  field ( mandatory ) AddrType, Uf, Street, ValidFrom;
+
+  update;
+  delete ( features : instance );
+
+  association _Cnpj { with draft; }
+
+  action ( features : instance ) requestApproval parameter ZA_TXO_REASON result [1] $self;
+  action ( features : instance ) approve         parameter ZA_TXO_REASON result [1] $self;
+  action ( features : instance ) reject          parameter ZA_TXO_REASON result [1] $self;
+
+  static action UploadFile deep parameter ZA_TXO_UPLOAD_PARAM;
+
+  determination SetInitialStatus on modify { create; }
+  determination NormalizeAddr    on modify { field AddrType, Country, Uf, PostalCode; }
+
+  validation ValidateAddr         on save { create; field AddrType, Country, Uf, MunicipalityCode, PostalCode; }
+  validation ValidateAddrValidity on save { create; field AddrType, ValidFrom, ValidTo; }
+
+  mapping for ztxo_addr
+  {
+    AddrUuid           = addr_uuid;
+    CnpjUuid           = cnpj_uuid;
+    AddrType           = addr_type;
+    Country            = country;
+    Uf                 = uf;
+    MunicipalityCode   = municipality_code;
+    City               = city;
+    District           = district;
+    Street             = street;
+    HouseNo            = house_no;
+    Complement         = complement;
+    PostalCode         = postal_code;
+    ValidFrom          = valid_from;
+    ValidTo            = valid_to;
+    Status             = status;
+    CreatedBy          = created_by;
+    CreatedAt          = created_at;
+    LastChangedBy      = last_changed_by;
+    LastChangedAt      = last_changed_at;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}
+
+define behavior for ZR_TXO_IM alias Im
+persistent table ztxo_im
+draft table ztxo_im_d
+with additional save
+etag master LocalLastChangedAt
+lock dependent by _Cnpj
+authorization dependent by _Cnpj
+{
+  field ( numbering : managed, readonly ) ImUuid;
+  field ( readonly ) CnpjUuid, Status,
+                     CreatedBy, CreatedAt, LastChangedBy, LastChangedAt, LocalLastChangedAt;
+  field ( mandatory ) MunicipalityCode, ValidFrom;
+
+  update;
+  delete ( features : instance );
+
+  association _Cnpj { with draft; }
+
+  action ( features : instance ) requestApproval parameter ZA_TXO_REASON result [1] $self;
+  action ( features : instance ) approve         parameter ZA_TXO_REASON result [1] $self;
+  action ( features : instance ) reject          parameter ZA_TXO_REASON result [1] $self;
+
+  static action UploadFile deep parameter ZA_TXO_UPLOAD_PARAM;
+
+  determination SetInitialStatus on modify { create; }
+  determination NormalizeIm      on modify { field MunicipalityCode, MunicipalReg; }
+
+  validation ValidateIm         on save { create; field MunicipalityCode, MunicipalReg; }
+  validation ValidateImValidity on save { create; field MunicipalityCode, ValidFrom, ValidTo; }
+
+  mapping for ztxo_im
+  {
+    ImUuid             = im_uuid;
+    CnpjUuid           = cnpj_uuid;
+    MunicipalityCode   = municipality_code;
+    MunicipalReg       = municipal_reg;
+    ValidFrom          = valid_from;
+    ValidTo            = valid_to;
+    Status             = status;
+    CreatedBy          = created_by;
+    CreatedAt          = created_at;
+    LastChangedBy      = last_changed_by;
+    LastChangedAt      = last_changed_at;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}
+
+define behavior for ZR_TXO_IE alias Ie
+persistent table ztxo_ie
+draft table ztxo_ie_d
+with additional save
+etag master LocalLastChangedAt
+lock dependent by _Cnpj
+authorization dependent by _Cnpj
+{
+  field ( numbering : managed, readonly ) IeUuid;
+  field ( readonly ) CnpjUuid, Status,
+                     CreatedBy, CreatedAt, LastChangedBy, LastChangedAt, LocalLastChangedAt;
+  field ( mandatory ) Uf, ValidFrom;
+
+  update;
+  delete ( features : instance );
+
+  association _Cnpj { with draft; }
+
+  action ( features : instance ) requestApproval parameter ZA_TXO_REASON result [1] $self;
+  action ( features : instance ) approve         parameter ZA_TXO_REASON result [1] $self;
+  action ( features : instance ) reject          parameter ZA_TXO_REASON result [1] $self;
+
+  static action UploadFile deep parameter ZA_TXO_UPLOAD_PARAM;
+
+  determination SetInitialStatus on modify { create; }
+  determination NormalizeIe      on modify { field Uf, StateReg; }
+
+  validation ValidateIe         on save { create; field Uf, StateReg, IsExempt; }
+  validation ValidateIeValidity on save { create; field Uf, ValidFrom, ValidTo, FiscalProfile; }
+  validation ValidateIeDefault  on save { create; field Uf, IsDefault, FiscalProfile, ValidFrom, ValidTo; }
+
+  mapping for ztxo_ie
+  {
+    IeUuid             = ie_uuid;
+    CnpjUuid           = cnpj_uuid;
+    Uf                 = uf;
+    StateReg           = state_reg;
+    IsExempt           = is_exempt;
+    FiscalProfile      = fiscal_profile;
+    IsDefault          = is_default;
+    ValidFrom          = valid_from;
+    ValidTo            = valid_to;
+    Status             = status;
+    CreatedBy          = created_by;
+    CreatedAt          = created_at;
+    LastChangedBy      = last_changed_by;
+    LastChangedAt      = last_changed_at;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}

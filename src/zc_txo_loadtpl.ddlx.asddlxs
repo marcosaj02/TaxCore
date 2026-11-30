@@ -1,0 +1,39 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: {
+  typeName: 'LOAD TEMPLATE',
+  typeNamePlural: 'LOAD TEMPLATE - Modelos de carga',
+  title: { type: #STANDARD, value: 'FileName' }
+}
+annotate entity ZC_TXO_LOADTPL with
+{
+  @UI.facet: [
+    { id: 'Geral', purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE, label: 'Modelo', position: 10 }
+  ]
+
+  @EndUserText.label: 'Entidade'
+  @UI: { lineItem: [ { position: 10, importance: #HIGH } ],
+         identification: [ { position: 10 } ] }
+  EntityType;
+
+  @EndUserText.label: 'Baixar modelo (XLSX)'
+  @UI: { lineItem: [ { position: 20, importance: #HIGH } ],
+         identification: [ { position: 20 } ] }
+  FileContent;
+
+  @EndUserText.label: 'Nome do arquivo'
+  @UI: { lineItem: [ { position: 30, importance: #MEDIUM } ],
+         identification: [ { position: 30 } ] }
+  FileName;
+
+  @UI.hidden: true
+  MimeType;
+
+  @EndUserText.label: 'Gerado em'
+  @UI: { lineItem: [ { position: 40, importance: #MEDIUM } ],
+         identification: [ { position: 40 } ] }
+  GeneratedAt;
+
+  @EndUserText.label: 'Gerado por'
+  @UI: { identification: [ { position: 50 } ] }
+  GeneratedBy;
+}

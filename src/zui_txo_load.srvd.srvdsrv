@@ -1,0 +1,6 @@
+@EndUserText.label: 'Cargas - Org. Fiscal'
+define service ZUI_TXO_LOAD {
+  expose ZC_TXO_UPLJOB  as UploadJob;
+  expose ZC_TXO_UPLITEM as UploadItem;
+  expose ZC_TXO_LOADTPL as LoadTemplate;
+}

@@ -1,0 +1,15 @@
+@EndUserText.label: 'API de leitura - Org. Fiscal'
+define service ZUI_TXO_API {
+  expose ZC_TXO_API_COMPANY   as Company;
+  expose ZC_TXO_API_PLANT     as Plant;
+  expose ZC_TXO_API_COSTCENTER as CostCenter;
+  expose ZC_TXO_API_GLACCOUNT as GlAccount;
+  expose ZC_TXO_API_REGION    as Region;
+  expose ZC_TXO_API_ROOT      as Root;
+  expose ZC_TXO_API_CNPJ      as Cnpj;
+  expose ZC_TXO_API_STATEREG  as StateRegistration;
+  expose ZC_TXO_API_MUNIREG   as MunicipalRegistration;
+  expose ZC_TXO_API_ADDRESS   as Address;
+  expose ZC_TXO_API_ACCLINK   as AccountingLink;
+  expose ZC_TXO_API_ORGMAP    as OrgMap;
+}

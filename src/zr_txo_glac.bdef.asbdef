@@ -1,0 +1,53 @@
+managed implementation in class zbp_r_txo_glac unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZR_TXO_GLAC alias Glac
+persistent table ztxo_glac
+draft table ztxo_glac_d
+with additional save
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master ( global )
+{
+  field ( numbering : managed, readonly ) GlacUuid;
+  field ( readonly ) Status, Origin, CreatedBy, CreatedAt, LastChangedBy, LastChangedAt, LocalLastChangedAt;
+  field ( mandatory : create, readonly : update ) ChartOfAccounts, GlAccount, ValidFrom;
+  field ( mandatory ) GlName;
+
+  create;
+  update;
+  delete ( features : instance );
+
+  draft action Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare { validation ValidateGlac; }
+
+  static action UploadFile deep parameter ZA_TXO_UPLOAD_PARAM;
+  static action Atualizar;
+
+  determination SetDefaults on modify { create; field ChartOfAccounts, GlAccount, AccountGroup, IsBlocked; }
+
+  validation ValidateGlac on save { create; field GlName, AccountGroup, IsBlocked, ValidTo; }
+
+  mapping for ztxo_glac
+  {
+    GlacUuid           = glac_uuid;
+    ChartOfAccounts    = chart_of_accounts;
+    GlAccount          = gl_account;
+    GlName             = gl_name;
+    AccountGroup       = account_group;
+    IsBlocked          = is_blocked;
+    Origin             = origin;
+    ValidFrom          = valid_from;
+    ValidTo            = valid_to;
+    Status             = status;
+    CreatedBy          = created_by;
+    CreatedAt          = created_at;
+    LastChangedBy      = last_changed_by;
+    LastChangedAt      = last_changed_at;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}
